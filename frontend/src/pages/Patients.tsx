@@ -9,10 +9,16 @@ import {
   User,
   Phone,
   Mail,
-  Calendar
+  Calendar,
+  Stethoscope,
+  Star
 } from 'lucide-react';
+import { useAuthStore } from '../stores/authStore';
 
 const Patients: React.FC = () => {
+  const { user } = useAuthStore();
+  const isDoctor = user?.role === 'doctor';
+
   const patients = [
     {
       id: 1,
@@ -40,6 +46,36 @@ const Patients: React.FC = () => {
     }
   ];
 
+  const doctors = [
+    {
+      id: 1,
+      name: 'Dr. Kuddus Ali',
+      email: 'kuddus.ali@healthcare.com',
+      phone: '+1 (555) 123-4567',
+      specialization: 'Cardiology',
+      rating: 4.8,
+      experience: '15 years'
+    },
+    {
+      id: 2,
+      name: 'Dr. Sarah Wilson',
+      email: 'sarah.wilson@healthcare.com',
+      phone: '+1 (555) 234-5678',
+      specialization: 'Dermatology',
+      rating: 4.9,
+      experience: '12 years'
+    },
+    {
+      id: 3,
+      name: 'Dr. Michael Brown',
+      email: 'michael.brown@healthcare.com',
+      phone: '+1 (555) 345-6789',
+      specialization: 'General Medicine',
+      rating: 4.7,
+      experience: '18 years'
+    }
+  ];
+
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'active': return 'bg-green-100 text-green-800';
@@ -48,18 +84,29 @@ const Patients: React.FC = () => {
     }
   };
 
+  const displayData = isDoctor ? patients : doctors;
+
   return (
     <div className="p-8">
       {/* Header */}
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Patients</h1>
-          <p className="text-gray-600 mt-2">Manage your patient records and information</p>
+          <h1 className="text-3xl font-bold text-gray-900">
+            {isDoctor ? 'Patients' : 'Doctors'}
+          </h1>
+          <p className="text-gray-600 mt-2">
+            {isDoctor 
+              ? 'Manage your patient records and information'
+              : 'Find and connect with healthcare specialists'
+            }
+          </p>
         </div>
-        <Button>
-          <Plus className="h-4 w-4 mr-2" />
-          Add Patient
-        </Button>
+        {isDoctor && (
+          <Button>
+            <Plus className="h-4 w-4 mr-2" />
+            Add Patient
+          </Button>
+        )}
       </div>
 
       {/* Search and Filters */}
@@ -67,27 +114,38 @@ const Patients: React.FC = () => {
         <div className="relative max-w-md">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
           <Input
-            placeholder="Search patients..."
+            placeholder={isDoctor ? "Search patients..." : "Search doctors..."}
             className="pl-10"
           />
         </div>
       </div>
 
-      {/* Patients Grid */}
+      {/* Data Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {patients.map((patient) => (
-          <Card key={patient.id} className="hover:shadow-lg transition-shadow">
+        {displayData.map((item) => (
+          <Card key={item.id} className="hover:shadow-lg transition-shadow">
             <CardHeader>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
-                    <User className="h-5 w-5 text-blue-600" />
+                    {isDoctor ? (
+                      <User className="h-5 w-5 text-blue-600" />
+                    ) : (
+                      <Stethoscope className="h-5 w-5 text-blue-600" />
+                    )}
                   </div>
                   <div>
-                    <CardTitle className="text-lg">{patient.name}</CardTitle>
-                    <span className={`inline-flex px-2 py-1 text-xs font-medium rounded-full ${getStatusColor(patient.status)}`}>
-                      {patient.status}
-                    </span>
+                    <CardTitle className="text-lg">{item.name}</CardTitle>
+                    {isDoctor ? (
+                      <span className={`inline-flex px-2 py-1 text-xs font-medium rounded-full ${getStatusColor(item.status)}`}>
+                        {item.status}
+                      </span>
+                    ) : (
+                      <div className="flex items-center gap-1">
+                        <Star className="h-3 w-3 text-yellow-500 fill-current" />
+                        <span className="text-xs text-gray-600">{item.rating}</span>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -96,23 +154,30 @@ const Patients: React.FC = () => {
               <div className="space-y-3">
                 <div className="flex items-center gap-2 text-sm text-gray-600">
                   <Mail className="h-4 w-4" />
-                  <span>{patient.email}</span>
+                  <span>{item.email}</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm text-gray-600">
                   <Phone className="h-4 w-4" />
-                  <span>{patient.phone}</span>
+                  <span>{item.phone}</span>
                 </div>
-                <div className="flex items-center gap-2 text-sm text-gray-600">
-                  <Calendar className="h-4 w-4" />
-                  <span>Last visit: {patient.lastVisit}</span>
-                </div>
+                {isDoctor ? (
+                  <div className="flex items-center gap-2 text-sm text-gray-600">
+                    <Calendar className="h-4 w-4" />
+                    <span>Last visit: {item.lastVisit}</span>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-2 text-sm text-gray-600">
+                    <Stethoscope className="h-4 w-4" />
+                    <span>{item.specialization} • {item.experience}</span>
+                  </div>
+                )}
               </div>
               <div className="flex gap-2 mt-4">
                 <Button variant="outline" size="sm" className="flex-1">
-                  View Details
+                  {isDoctor ? 'View Details' : 'View Profile'}
                 </Button>
                 <Button variant="outline" size="sm" className="flex-1">
-                  Schedule
+                  {isDoctor ? 'Schedule' : 'Book Appointment'}
                 </Button>
               </div>
             </CardContent>
@@ -124,22 +189,41 @@ const Patients: React.FC = () => {
       <div className="mt-8">
         <Card>
           <CardHeader>
-            <CardTitle>Patient Statistics</CardTitle>
-            <CardDescription>Overview of your patient base</CardDescription>
+            <CardTitle>
+              {isDoctor ? 'Patient Statistics' : 'Healthcare Network'}
+            </CardTitle>
+            <CardDescription>
+              {isDoctor 
+                ? 'Overview of your patient base'
+                : 'Overview of available healthcare providers'
+              }
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="text-center">
-                <div className="text-3xl font-bold text-blue-600">2,847</div>
-                <div className="text-sm text-gray-600">Total Patients</div>
+                <div className="text-3xl font-bold text-blue-600">
+                  {isDoctor ? '2,847' : '156'}
+                </div>
+                <div className="text-sm text-gray-600">
+                  {isDoctor ? 'Total Patients' : 'Total Doctors'}
+                </div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-green-600">156</div>
-                <div className="text-sm text-gray-600">Active This Month</div>
+                <div className="text-3xl font-bold text-green-600">
+                  {isDoctor ? '156' : '23'}
+                </div>
+                <div className="text-sm text-gray-600">
+                  {isDoctor ? 'Active This Month' : 'Available Today'}
+                </div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-orange-600">23</div>
-                <div className="text-sm text-gray-600">New This Week</div>
+                <div className="text-3xl font-bold text-orange-600">
+                  {isDoctor ? '23' : '45'}
+                </div>
+                <div className="text-sm text-gray-600">
+                  {isDoctor ? 'New This Week' : 'Specializations'}
+                </div>
               </div>
             </div>
           </CardContent>

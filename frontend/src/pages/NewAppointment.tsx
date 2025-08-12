@@ -18,9 +18,9 @@ export function NewAppointment() {
   }
 
   return (
-    <div className="container mx-auto py-8">
+    <div className="p-8">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold">New Appointment</h1>
+        <h1 className="text-3xl font-bold text-gray-900">New Appointment</h1>
         <p className="mt-2 text-gray-600">
           Schedule a new appointment with one of our healthcare providers
         </p>

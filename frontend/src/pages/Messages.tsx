@@ -9,14 +9,18 @@ import {
   User,
   Clock,
   Check,
-  CheckCheck
+  CheckCheck,
+  Stethoscope
 } from 'lucide-react';
+import { useAuthStore } from '../stores/authStore';
 
 const Messages: React.FC = () => {
+  const { user } = useAuthStore();
+  const isDoctor = user?.role === 'doctor';
   const [selectedMessage, setSelectedMessage] = useState<number | null>(null);
   const [newMessage, setNewMessage] = useState('');
 
-  const conversations = [
+  const conversations = isDoctor ? [
     {
       id: 1,
       name: 'Sarah Johnson',
@@ -41,9 +45,34 @@ const Messages: React.FC = () => {
       unread: false,
       avatar: 'ED'
     }
+  ] : [
+    {
+      id: 1,
+      name: 'Dr. Kuddus Ali',
+      lastMessage: 'Your test results are ready',
+      time: '2 min ago',
+      unread: true,
+      avatar: 'KA'
+    },
+    {
+      id: 2,
+      name: 'Dr. Sarah Wilson',
+      lastMessage: 'Can we reschedule your appointment?',
+      time: '1 hour ago',
+      unread: false,
+      avatar: 'SW'
+    },
+    {
+      id: 3,
+      name: 'Dr. Michael Brown',
+      lastMessage: 'Here\'s your prescription update',
+      time: '3 hours ago',
+      unread: false,
+      avatar: 'MB'
+    }
   ];
 
-  const messages = [
+  const messages = isDoctor ? [
     {
       id: 1,
       sender: 'Sarah Johnson',
@@ -62,6 +91,28 @@ const Messages: React.FC = () => {
       id: 3,
       sender: 'Sarah Johnson',
       message: 'Much better, thank you for asking',
+      time: '2:35 PM',
+      isOwn: false
+    }
+  ] : [
+    {
+      id: 1,
+      sender: 'Dr. Kuddus Ali',
+      message: 'Your test results are ready for review',
+      time: '2:30 PM',
+      isOwn: false
+    },
+    {
+      id: 2,
+      sender: 'You',
+      message: 'Thank you! When can I come in?',
+      time: '2:32 PM',
+      isOwn: true
+    },
+    {
+      id: 3,
+      sender: 'Dr. Kuddus Ali',
+      message: 'How about tomorrow at 3 PM?',
       time: '2:35 PM',
       isOwn: false
     }
@@ -84,7 +135,7 @@ const Messages: React.FC = () => {
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
               <Input
-                placeholder="Search conversations..."
+                placeholder={isDoctor ? "Search patients..." : "Search doctors..."}
                 className="pl-10"
               />
             </div>
@@ -139,7 +190,9 @@ const Messages: React.FC = () => {
                     <h3 className="font-medium text-gray-900">
                       {conversations.find(c => c.id === selectedMessage)?.name}
                     </h3>
-                    <p className="text-sm text-gray-500">Online</p>
+                    <p className="text-sm text-gray-500">
+                      {isDoctor ? 'Patient' : 'Doctor'} • Online
+                    </p>
                   </div>
                 </div>
               </div>
@@ -191,7 +244,9 @@ const Messages: React.FC = () => {
               <div className="text-center">
                 <MessageSquare className="h-12 w-12 text-gray-400 mx-auto mb-4" />
                 <h3 className="text-lg font-medium text-gray-900 mb-2">Select a conversation</h3>
-                <p className="text-gray-500">Choose a conversation from the list to start messaging</p>
+                <p className="text-gray-500">
+                  Choose a conversation from the list to start messaging
+                </p>
               </div>
             </div>
           )}

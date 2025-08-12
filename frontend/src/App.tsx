@@ -29,48 +29,41 @@ function App() {
         <Route path="/register" element={<Register />} />
         
         {/* Dashboard Routes */}
-        <Route element={<DashboardLayout />}>
-          <Route
-            path="/dashboard"
-            element={
-              <ProtectedRoute>
-                <Dashboard />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/appointments"
-            element={
-              <ProtectedRoute>
-                <Appointments />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/appointments/new"
-            element={
-              <ProtectedRoute>
-                <NewAppointment />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/patients"
-            element={
-              <ProtectedRoute>
-                <Patients />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/messages"
-            element={
-              <ProtectedRoute>
-                <Messages />
-              </ProtectedRoute>
-            }
-          />
-        </Route>
+        <Route path="/dashboard" element={
+          <ProtectedRoute>
+            <DashboardLayout>
+              <Dashboard />
+            </DashboardLayout>
+          </ProtectedRoute>
+        } />
+        <Route path="/appointments" element={
+          <ProtectedRoute>
+            <DashboardLayout>
+              <Appointments />
+            </DashboardLayout>
+          </ProtectedRoute>
+        } />
+        <Route path="/appointments/new" element={
+          <ProtectedRoute>
+            <DashboardLayout>
+              <NewAppointment />
+            </DashboardLayout>
+          </ProtectedRoute>
+        } />
+        <Route path="/patients" element={
+          <ProtectedRoute>
+            <DashboardLayout>
+              <Patients />
+            </DashboardLayout>
+          </ProtectedRoute>
+        } />
+        <Route path="/messages" element={
+          <ProtectedRoute>
+            <DashboardLayout>
+              <Messages />
+            </DashboardLayout>
+          </ProtectedRoute>
+        } />
 
         {/* Other Routes */}
         <Route element={<MainLayout />}>

@@ -45,19 +45,15 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
   initializeAuth: () => {
     const token = localStorage.getItem('token');
     if (token) {
-      // For testing purposes, create a mock user if no user exists
+      // Check if user exists, if not, try to fetch profile
       const currentUser = get().user;
       if (!currentUser) {
-        const mockUser: User = {
-          id: 1,
-          email: 'kuddus@example.com',
-          firstName: 'Kuddus',
-          lastName: 'Doctor',
-          role: 'doctor',
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString()
-        };
-        set({ user: mockUser });
+        // Try to fetch user profile from the backend
+        get().fetchProfile().catch(() => {
+          // If profile fetch fails, clear the invalid token
+          localStorage.removeItem('token');
+          set({ user: null, token: null });
+        });
       }
     }
   },

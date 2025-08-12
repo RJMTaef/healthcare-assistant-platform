@@ -25,20 +25,25 @@ interface AppointmentStore {
   fetchAppointments: () => Promise<void>;
   createAppointment: (appointmentData: Omit<Appointment, 'id' | 'created_at' | 'updated_at'>) => Promise<void>;
   updateAppointment: (id: number, status: Appointment['status']) => Promise<void>;
-  cancelAppointment: (id: number) => Promise<void>;
+  cancelAppointment: (id: number, status?: Appointment['status']) => Promise<void>;
 }
 
-export const useAppointmentStore = create<AppointmentStore>((set) => ({
+export const useAppointmentStore = create<AppointmentStore>((set, get) => ({
   appointments: [],
   isLoading: false,
   error: null,
 
   fetchAppointments: async () => {
+    console.log('fetchAppointments called');
     set({ isLoading: true, error: null });
     try {
+      console.log('Making API call to /appointments');
       const response = await api.get('/appointments');
+      console.log('Appointments API response:', response.data);
       set({ appointments: response.data as Appointment[], isLoading: false });
+      console.log('Store state updated with appointments:', response.data);
     } catch (error) {
+      console.error('Error fetching appointments:', error);
       set({ error: 'Failed to fetch appointments', isLoading: false });
     }
   },
@@ -73,12 +78,14 @@ export const useAppointmentStore = create<AppointmentStore>((set) => ({
     }
   },
 
-  cancelAppointment: async (id) => {
+  cancelAppointment: async (id, status = 'cancelled') => {
     set({ isLoading: true, error: null });
     try {
       await api.delete(`/appointments/${id}`);
       set((state) => ({
-        appointments: state.appointments.filter((apt) => apt.id !== id),
+        appointments: state.appointments.map((apt) =>
+          apt.id === id ? { ...apt, status } : apt
+        ),
         isLoading: false,
       }));
     } catch (error) {

@@ -33,10 +33,12 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
     navigate('/login');
   };
 
+  const isDoctor = user?.role === 'doctor';
+  
   const navLinks = [
     { to: '/dashboard', label: 'Dashboard', icon: <LayoutDashboard className="w-5 h-5" /> },
     { to: '/appointments', label: 'Appointments', icon: <Calendar className="w-5 h-5" /> },
-    { to: '/patients', label: 'Patients', icon: <Users className="w-5 h-5" /> },
+    { to: '/patients', label: isDoctor ? 'Patients' : 'Doctors', icon: <Users className="w-5 h-5" /> },
     { to: '/messages', label: 'Messages', icon: <MessageSquare className="w-5 h-5" /> },
   ];
 
@@ -107,7 +109,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
               <h1 className="text-2xl font-bold text-gray-900">
                 {location.pathname === '/dashboard' && 'Dashboard'}
                 {location.pathname === '/appointments' && 'Appointments'}
-                {location.pathname === '/patients' && 'Patients'}
+                {location.pathname === '/patients' && (isDoctor ? 'Patients' : 'Doctors')}
                 {location.pathname === '/messages' && 'Messages'}
               </h1>
               <div className="relative">
@@ -141,6 +143,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
         {/* Page Content */}
         <main className="flex-1 overflow-auto">
+          {console.log('DashboardLayout: rendering children:', children)}
           {children}
         </main>
       </div>
