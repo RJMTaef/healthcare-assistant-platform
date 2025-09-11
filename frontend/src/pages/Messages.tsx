@@ -5,7 +5,8 @@ import { Input } from '../components/ui/Input';
 import { 
   MessageSquare, 
   Send,
-  Search
+  Search,
+  CheckCheck
 } from 'lucide-react';
 import { useAuthStore } from '../stores/authStore';
 

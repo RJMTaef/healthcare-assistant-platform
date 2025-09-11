@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 
 const Landing: React.FC = () => {
+  // Force new deployment
   const features = [
     {
       icon: <Shield className="h-6 w-6" />,
