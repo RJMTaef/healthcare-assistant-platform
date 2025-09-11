@@ -13,10 +13,8 @@ import {
   User,
   Stethoscope,
   HeartPulse,
-  Activity,
   Zap,
   Star,
-  Award,
   Bell,
   Brain
 } from 'lucide-react';
@@ -352,7 +350,7 @@ const Dashboard: React.FC = () => {
             </CardHeader>
             <CardContent className="p-0">
               <div className="space-y-0">
-                {notifications.map((notification, index) => (
+                {notifications.map((notification) => (
                   <div 
                     key={notification.id} 
                     className={`p-4 border-b border-gray-100 last:border-b-0 hover:bg-gradient-to-r hover:from-purple-50/50 hover:to-pink-50/50 transition-all duration-300 ${

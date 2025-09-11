@@ -1,16 +1,11 @@
 import React, { useState } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/Card';
+import { Card, CardContent } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
 import { 
   MessageSquare, 
   Send,
-  Search,
-  User,
-  Clock,
-  Check,
-  CheckCheck,
-  Stethoscope
+  Search
 } from 'lucide-react';
 import { useAuthStore } from '../stores/authStore';
 

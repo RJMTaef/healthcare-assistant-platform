@@ -28,7 +28,7 @@ interface AppointmentStore {
   cancelAppointment: (id: number, status?: Appointment['status']) => Promise<void>;
 }
 
-export const useAppointmentStore = create<AppointmentStore>((set, get) => ({
+export const useAppointmentStore = create<AppointmentStore>((set) => ({
   appointments: [],
   isLoading: false,
   error: null,

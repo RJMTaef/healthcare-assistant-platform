@@ -54,7 +54,7 @@ export async function getProfile() {
   return response.data;
 }
 
-export async function getDemoAppointments(token: string) {
+export async function getDemoAppointments(_token: string) {
   // Simulate a delay (e.g. 1.5 s) to mimic a real API call.
   await new Promise(resolve => setTimeout(resolve, 1500));
   const demoAppointments = [

@@ -86,7 +86,7 @@ export default function Profile() {
           <Button variant="outline" onClick={() => setEditOpen(true)}>
             Edit Profile
           </Button>
-          <Button className="" variant="destructive" onClick={handleLogout}>
+          <Button className="" variant="danger" onClick={handleLogout}>
             Logout
           </Button>
         </div>

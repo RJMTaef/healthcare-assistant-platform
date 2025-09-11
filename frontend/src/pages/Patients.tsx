@@ -3,7 +3,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../co
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
 import { 
-  Users, 
   Plus,
   Search,
   User,
@@ -137,13 +136,13 @@ const Patients: React.FC = () => {
                   <div>
                     <CardTitle className="text-lg">{item.name}</CardTitle>
                     {isDoctor ? (
-                      <span className={`inline-flex px-2 py-1 text-xs font-medium rounded-full ${getStatusColor(item.status)}`}>
-                        {item.status}
+                      <span className={`inline-flex px-2 py-1 text-xs font-medium rounded-full ${getStatusColor((item as any).status)}`}>
+                        {(item as any).status}
                       </span>
                     ) : (
                       <div className="flex items-center gap-1">
                         <Star className="h-3 w-3 text-yellow-500 fill-current" />
-                        <span className="text-xs text-gray-600">{item.rating}</span>
+                        <span className="text-xs text-gray-600">{(item as any).rating}</span>
                       </div>
                     )}
                   </div>
@@ -163,12 +162,12 @@ const Patients: React.FC = () => {
                 {isDoctor ? (
                   <div className="flex items-center gap-2 text-sm text-gray-600">
                     <Calendar className="h-4 w-4" />
-                    <span>Last visit: {item.lastVisit}</span>
+                    <span>Last visit: {(item as any).lastVisit}</span>
                   </div>
                 ) : (
                   <div className="flex items-center gap-2 text-sm text-gray-600">
                     <Stethoscope className="h-4 w-4" />
-                    <span>{item.specialization} • {item.experience}</span>
+                    <span>{(item as any).specialization} • {(item as any).experience}</span>
                   </div>
                 )}
               </div>

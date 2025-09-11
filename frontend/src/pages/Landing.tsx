@@ -11,7 +11,6 @@ import {
   CheckCircle,
   ArrowRight,
   Star,
-  Award,
   Zap
 } from 'lucide-react';
 
