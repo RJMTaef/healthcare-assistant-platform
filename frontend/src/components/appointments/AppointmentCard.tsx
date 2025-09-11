@@ -79,7 +79,7 @@ export function AppointmentCard({
               )}
               {onCancel && (
                 <Button
-                  variant="destructive"
+                  variant="danger"
                   size="sm"
                   onClick={() => onCancel(appointment.id)}
                   className="flex items-center gap-1"

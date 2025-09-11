@@ -27,7 +27,7 @@ export const useNotificationStore = create<NotificationStore>((set) => ({
     set({ isLoading: true, error: null });
     try {
       const response = await api.get('/notifications');
-      set({ notifications: response.data, isLoading: false });
+      set({ notifications: response.data as Notification[], isLoading: false });
     } catch (error) {
       set({ error: 'Failed to fetch notifications', isLoading: false });
     }
@@ -36,7 +36,7 @@ export const useNotificationStore = create<NotificationStore>((set) => ({
   addNotification: async (type, message) => {
     try {
       const response = await api.post('/notifications', { type, message });
-      set((state) => ({ notifications: [response.data, ...state.notifications] }));
+      set((state) => ({ notifications: [response.data as Notification, ...state.notifications] }));
     } catch (error) {
       // Optionally handle error
     }

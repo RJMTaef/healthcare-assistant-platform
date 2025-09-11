@@ -32,7 +32,7 @@ export const SymptomChecker: React.FC = () => {
         age: parseInt(age),
         gender
       });
-      setAnalysis(response.data);
+      setAnalysis(response.data as SymptomAnalysis);
     } catch (error) {
       console.error('Failed to analyze symptoms:', error);
     } finally {

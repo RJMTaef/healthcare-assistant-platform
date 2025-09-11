@@ -146,7 +146,6 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
         {/* Page Content */}
         <main className="flex-1 overflow-auto">
-          {console.log('DashboardLayout: rendering children:', children)}
           {children}
         </main>
       </div>
