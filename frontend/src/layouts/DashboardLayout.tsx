@@ -10,7 +10,8 @@ import {
   User,
   Settings,
   LogOut,
-  HeartPulse
+  HeartPulse,
+  Brain
 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
@@ -40,6 +41,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
     { to: '/appointments', label: 'Appointments', icon: <Calendar className="w-5 h-5" /> },
     { to: '/patients', label: isDoctor ? 'Patients' : 'Doctors', icon: <Users className="w-5 h-5" /> },
     { to: '/messages', label: 'Messages', icon: <MessageSquare className="w-5 h-5" /> },
+    { to: '/ai', label: 'AI Assistant', icon: <Brain className="w-5 h-5" /> },
   ];
 
   return (
@@ -111,6 +113,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                 {location.pathname === '/appointments' && 'Appointments'}
                 {location.pathname === '/patients' && (isDoctor ? 'Patients' : 'Doctors')}
                 {location.pathname === '/messages' && 'Messages'}
+                {location.pathname === '/ai' && 'AI Healthcare Assistant'}
               </h1>
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />

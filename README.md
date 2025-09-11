@@ -8,6 +8,7 @@ A modern, full-stack healthcare assistant platform for patients and doctors. Bui
 - Appointment booking, status updates, and reminders
 - Notifications system (with read/unread support)
 - Profile editing and (optional) profile pictures
+- **AI-powered symptom analysis** with multiple provider support
 - Secure JWT-based authentication
 - Responsive, accessible UI
 
@@ -15,6 +16,7 @@ A modern, full-stack healthcare assistant platform for patients and doctors. Bui
 - **Frontend:** React, TypeScript, Zustand, Tailwind CSS
 - **Backend:** Node.js, Express, TypeScript
 - **Database:** PostgreSQL
+- **AI/ML:** OpenAI GPT, Google Gemini AI, Multi-provider AI service
 - **DevOps:** Docker, Docker Compose
 
 ## Quick Start (Development)
@@ -142,6 +144,14 @@ NODE_ENV=production
 
 # CORS Configuration
 CORS_ORIGIN=https://yourdomain.com
+
+# AI Configuration
+AI_PROVIDER=openai  # Options: openai, google, local
+OPENAI_API_KEY=your-openai-api-key
+GOOGLE_API_KEY=your-google-api-key
+AI_MODEL=gpt-3.5-turbo
+AI_MAX_TOKENS=1000
+AI_TEMPERATURE=0.3
 ```
 
 ### Frontend (.env)
@@ -181,6 +191,39 @@ npm run migrate
 ### Notifications
 - `GET /api/notifications` - Get user notifications
 - `POST /api/notifications` - Create notification
+
+### AI Services
+- `POST /api/ai/analyze-symptoms` - Analyze symptoms with AI
+- `GET /api/ai/usage` - Get AI usage statistics
+- `GET /api/ai/debug` - Debug AI configuration
+
+## AI Features
+
+The platform includes a comprehensive AI-powered symptom analysis system that provides:
+
+### Multi-Provider Support
+- **OpenAI GPT**: Primary AI provider with GPT-3.5-turbo and GPT-4 support
+- **Google Gemini**: Alternative AI provider for cost-effective analysis
+- **Fallback Mode**: Local responses when AI services are unavailable
+
+### Symptom Analysis
+- **Intelligent Analysis**: AI analyzes patient symptoms, age, and gender
+- **Urgency Assessment**: Provides urgency levels (Emergency, High, Medium, Low)
+- **Condition Suggestions**: Lists possible conditions based on symptoms
+- **Next Steps**: Recommends appropriate actions and care
+- **Safety Guidelines**: Clear guidance on when to seek immediate attention
+
+### Cost Management
+- **Transparent Pricing**: Shows estimated AI costs per analysis
+- **Usage Tracking**: Monitors AI usage and costs
+- **Provider Switching**: Easy configuration to switch between AI providers
+- **Fallback Protection**: Ensures service availability even without AI
+
+### Safety & Compliance
+- **Medical Disclaimer**: Clear disclaimers about AI limitations
+- **Professional Consultation**: Always recommends healthcare provider consultation
+- **No Diagnosis**: AI provides analysis, not definitive diagnoses
+- **Secure Processing**: All AI requests are authenticated and logged
 
 ## Security Considerations
 
@@ -269,7 +312,8 @@ healthcare-assistant-platform/
 │   │   ├── config/     # Database configuration
 │   │   ├── db/         # Database migrations
 │   │   ├── middleware/ # Auth middleware
-│   │   ├── routes/     # API routes
+│   │   ├── routes/     # API routes (including AI routes)
+│   │   ├── services/   # AI service and business logic
 │   │   ├── types/      # TypeScript types
 │   │   └── utils/      # Utility functions
 │   ├── Dockerfile
@@ -277,7 +321,9 @@ healthcare-assistant-platform/
 ├── frontend/        # React app, Zustand stores, UI components
 │   ├── src/
 │   │   ├── components/ # React components
-│   │   ├── pages/      # Page components
+│   │   │   ├── ai/     # AI-specific components
+│   │   │   └── ui/     # Reusable UI components
+│   │   ├── pages/      # Page components (including AI page)
 │   │   ├── stores/     # Zustand stores
 │   │   └── utils/      # Utility functions
 │   ├── Dockerfile

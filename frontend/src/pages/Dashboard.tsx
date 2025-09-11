@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
+import { Link } from 'react-router-dom';
 import { 
   Calendar, 
   Clock, 
@@ -16,7 +17,8 @@ import {
   Zap,
   Star,
   Award,
-  Bell
+  Bell,
+  Brain
 } from 'lucide-react';
 import { useAuthStore } from '../stores/authStore';
 
@@ -396,7 +398,7 @@ const Dashboard: React.FC = () => {
             <CardDescription className="text-emerald-100">Common tasks and shortcuts</CardDescription>
           </CardHeader>
           <CardContent className="p-6">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
               {[
                 {
                   icon: <Calendar className="h-6 w-6" />,
@@ -417,18 +419,37 @@ const Dashboard: React.FC = () => {
                   icon: <User className="h-6 w-6" />,
                   label: 'My Profile',
                   color: 'from-orange-500 to-orange-600'
+                },
+                {
+                  icon: <Brain className="h-6 w-6" />,
+                  label: 'AI Assistant',
+                  color: 'from-indigo-500 to-indigo-600'
                 }
               ].map((action, index) => (
-                <Button
-                  key={index}
-                  variant="outline"
-                  className="h-24 flex-col bg-white/50 hover:bg-white/80 border-0 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group"
-                >
-                  <div className={`w-12 h-12 bg-gradient-to-br ${action.color} rounded-xl flex items-center justify-center text-white mb-2 group-hover:scale-110 transition-transform duration-300`}>
-                    {action.icon}
-                  </div>
-                  <span className="text-sm font-medium text-gray-700">{action.label}</span>
-                </Button>
+                action.label === 'AI Assistant' ? (
+                  <Link key={index} to="/ai">
+                    <Button
+                      variant="outline"
+                      className="h-24 flex-col bg-white/50 hover:bg-white/80 border-0 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group w-full"
+                    >
+                      <div className={`w-12 h-12 bg-gradient-to-br ${action.color} rounded-xl flex items-center justify-center text-white mb-2 group-hover:scale-110 transition-transform duration-300`}>
+                        {action.icon}
+                      </div>
+                      <span className="text-sm font-medium text-gray-700">{action.label}</span>
+                    </Button>
+                  </Link>
+                ) : (
+                  <Button
+                    key={index}
+                    variant="outline"
+                    className="h-24 flex-col bg-white/50 hover:bg-white/80 border-0 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group"
+                  >
+                    <div className={`w-12 h-12 bg-gradient-to-br ${action.color} rounded-xl flex items-center justify-center text-white mb-2 group-hover:scale-110 transition-transform duration-300`}>
+                      {action.icon}
+                    </div>
+                    <span className="text-sm font-medium text-gray-700">{action.label}</span>
+                  </Button>
+                )
               ))}
             </div>
           </CardContent>

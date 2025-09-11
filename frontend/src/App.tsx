@@ -13,6 +13,7 @@ import Patients from './pages/Patients';
 import Messages from './pages/Messages';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { useAuthStore } from './stores/authStore';
+import { AI } from './pages/AI';
 
 function App() {
   const initializeAuth = useAuthStore(s => s.initializeAuth);
@@ -61,6 +62,13 @@ function App() {
           <ProtectedRoute>
             <DashboardLayout>
               <Messages />
+            </DashboardLayout>
+          </ProtectedRoute>
+        } />
+        <Route path="/ai" element={
+          <ProtectedRoute>
+            <DashboardLayout>
+              <AI />
             </DashboardLayout>
           </ProtectedRoute>
         } />
