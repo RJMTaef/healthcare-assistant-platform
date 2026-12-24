@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { UserPlus } from 'lucide-react';
+import { getApiError } from '../utils/api';
 import { useAuthStore } from '../stores/authStore';
 import { Button } from '../components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/Card';
@@ -30,10 +31,9 @@ export default function Register() {
         role, 
         specialization: role === 'doctor' ? specialization : undefined 
       });
-      alert('Registration successful! Redirecting to dashboard...');
-      setTimeout(() => navigate('/dashboard'), 1200);
-    } catch (err: any) {
-      setError(err.message || 'Registration failed');
+      navigate('/dashboard', { replace: true });
+    } catch (err: unknown) {
+      setError(getApiError(err, 'Registration failed'));
     }
   };
 
@@ -47,6 +47,9 @@ export default function Register() {
           </CardTitle>
         </CardHeader>
         <CardContent>
+          <p className="mb-4 rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm text-slate-700">
+            Portfolio demo only. Use a fictional name, a made-up email ending in @example.invalid, and a password you do not use elsewhere. Do not enter real personal or medical data.
+          </p>
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             {error && (
               <div className="p-3 bg-red-100 border border-red-300 rounded-lg">

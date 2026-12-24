@@ -10,7 +10,6 @@ import {
   MessageSquare, 
   CheckCircle,
   ArrowRight,
-  Star,
   Zap
 } from 'lucide-react';
 
@@ -19,56 +18,41 @@ const Landing: React.FC = () => {
   const features = [
     {
       icon: <Shield className="h-6 w-6" />,
-      title: "Secure & HIPAA Compliant",
-      description: "Enterprise-grade security with end-to-end encryption and HIPAA compliance for patient data protection."
+      title: "Authentication & Access",
+      description: "Sign-in and role-based access illustrate how a healthcare management system could separate patient and doctor workflows."
     },
     {
       icon: <Clock className="h-6 w-6" />,
       title: "Real-time Scheduling",
-      description: "Instant appointment booking with real-time availability and automated reminders."
+      description: "Create and manage sample appointments using a calendar interface."
     },
     {
       icon: <Users className="h-6 w-6" />,
       title: "Multi-role Platform",
-      description: "Seamless experience for patients, doctors, and administrators with role-based access."
+      description: "Explore distinct patient and doctor dashboards with role-based access."
     },
     {
       icon: <Calendar className="h-6 w-6" />,
       title: "Smart Calendar",
-      description: "Intelligent scheduling with conflict detection and optimized time slot management."
+      description: "Review scheduled, completed and cancelled sample appointments."
     },
     {
       icon: <MessageSquare className="h-6 w-6" />,
       title: "Integrated Communication",
-      description: "Built-in messaging system with notifications and appointment updates."
+      description: "Explore the messaging interface and sample notifications."
     },
     {
       icon: <CheckCircle className="h-6 w-6" />,
-      title: "Quality Assurance",
-      description: "Comprehensive quality metrics and patient satisfaction tracking."
+      title: "AI Assistant",
+      description: "Explore the AI assistant interface with fictional scenarios, not medical advice."
     }
   ];
 
   const stats = [
-    { number: "10K+", label: "Active Patients" },
-    { number: "500+", label: "Healthcare Providers" },
-    { number: "99.9%", label: "Uptime" },
-    { number: "24/7", label: "Support" }
-  ];
-
-  const testimonials = [
-    {
-      name: "Dr. Sarah Johnson",
-      role: "Cardiologist",
-      content: "This platform has revolutionized how I manage my practice. The scheduling is seamless and my patients love the convenience.",
-      rating: 5
-    },
-    {
-      name: "Michael Chen",
-      role: "Patient",
-      content: "Booking appointments has never been easier. The interface is intuitive and the reminders are always on time.",
-      rating: 5
-    }
+    { number: "React", label: "Frontend" },
+    { number: "Express", label: "REST API" },
+    { number: "PostgreSQL", label: "Database" },
+    { number: "Docker", label: "Backend deployment" }
   ];
 
   return (
@@ -103,27 +87,23 @@ const Landing: React.FC = () => {
           <div className="text-center">
             <div className="inline-flex items-center px-4 py-2 rounded-full bg-blue-100 text-blue-800 text-sm font-medium mb-8">
               <Zap className="h-4 w-4 mr-2" />
-              Trusted by leading healthcare organizations
+              Student portfolio project · Fictional data only
             </div>
             <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
               Modern Healthcare
               <span className="text-blue-600"> Platform</span>
             </h1>
             <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-              Streamline your healthcare operations with our enterprise-grade platform. 
-              Connect patients and providers seamlessly with advanced scheduling, 
-              secure communication, and comprehensive care management.
+              An educational full-stack healthcare management prototype. Explore patient and doctor workflows using fictional data. Not for real medical care.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/register">
+              <Link to="/login">
                 <Button variant="primary" size="lg" className="w-full sm:w-auto">
-                  Start Free Trial
+                  Open live demo
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </Link>
-              <Button variant="outline" size="lg" className="w-full sm:w-auto">
-                Watch Demo
-              </Button>
+              <Link to="/register"><Button variant="outline" size="lg" className="w-full sm:w-auto">Create test account</Button></Link>
             </div>
           </div>
         </div>
@@ -148,10 +128,10 @@ const Landing: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Everything you need for modern healthcare
+              Explore the project
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Built with enterprise-grade security and designed for seamless user experience
+              Designed to demonstrate a full-stack healthcare management workflow
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -172,57 +152,23 @@ const Landing: React.FC = () => {
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Loved by healthcare professionals
-            </h2>
-            <p className="text-xl text-gray-600">
-              See what our users have to say about their experience
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <Card key={index} variant="gradient">
-                <CardContent>
-                  <div className="flex items-center mb-4">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="h-5 w-5 text-yellow-400 fill-current" />
-                    ))}
-                  </div>
-                  <p className="text-gray-700 mb-4">"{testimonial.content}"</p>
-                  <div>
-                    <div className="font-semibold text-gray-900">{testimonial.name}</div>
-                    <div className="text-sm text-gray-600">{testimonial.role}</div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* CTA Section */}
       <section className="py-24 bg-blue-600">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl font-bold text-white mb-4">
-            Ready to transform your healthcare practice?
+            Explore the interactive portfolio project
           </h2>
           <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
-            Join thousands of healthcare providers who trust our platform for their daily operations.
+            Try the sample patient or doctor account. No real personal or medical information is needed.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/register">
+            <Link to="/login">
               <Button variant="secondary" size="lg" className="w-full sm:w-auto">
-                Start Free Trial
+                Open live demo
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </Link>
-            <Button variant="outline" size="lg" className="w-full sm:w-auto text-white border-white hover:bg-white hover:text-blue-600">
-              Contact Sales
-            </Button>
+            <a href="https://github.com/RJMTaef/healthcare-assistant-platform" target="_blank" rel="noreferrer"><Button variant="outline" size="lg" className="w-full sm:w-auto text-white border-white hover:bg-white hover:text-blue-600">View source code</Button></a>
           </div>
         </div>
       </section>

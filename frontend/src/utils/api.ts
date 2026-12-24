@@ -4,32 +4,48 @@ const baseURL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
 
 export const api = axios.create({
   baseURL,
+  timeout: 60000,
   headers: {
     'Content-Type': 'application/json',
   },
 });
 
-// Add request interceptor to include auth token
-api.interceptors.request.use((config: any) => {
+// Login and registration must never send an existing session token.
+const isPublicAuth = (url?: string) => url === '/auth/login' || url === '/auth/register';
+
+api.interceptors.request.use(config => {
   const token = localStorage.getItem('token');
-  if (token && config.headers) {
+  if (token && !isPublicAuth(config.url) && config.headers) {
     config.headers.Authorization = `Bearer ${token}`;
   }
   return config;
 });
 
-// Add response interceptor to handle common errors
 api.interceptors.response.use(
-  (response: any) => response,
-  (error: any) => {
-    if (error.response?.status === 401) {
-      // Handle unauthorized access
-      localStorage.removeItem('token');
-      window.location.href = '/login';
+  response => response,
+  error => {
+    const token = localStorage.getItem('token');
+    if (error.response?.status === 401 && !isPublicAuth(error.config?.url) &&
+        token && error.config?.headers?.Authorization === `Bearer ${token}`) {
+      window.dispatchEvent(new Event('healthcare:session-expired'));
     }
     return Promise.reject(error);
   }
 );
+
+export function getApiError(error: unknown, fallback: string): string {
+  if (error && typeof error === 'object' && 'isAxiosError' in error && error.isAxiosError === true) {
+    const apiError = error as { response?: { status?: number; data?: { message?: unknown } } };
+    const status = apiError.response?.status;
+    if (!status) return 'Unable to reach the server. Please try again shortly.';
+    if (status >= 500) return 'The server is temporarily unable to complete your request. Please try again later.';
+    if (status === 401) return fallback === 'Login failed' ? 'Incorrect email or password.' : 'Your session has expired. Please sign in again.';
+    if (status === 409) return 'An account with that email already exists.';
+    const message = apiError.response?.data?.message;
+    if (typeof message === 'string' && message.length <= 200) return message;
+  }
+  return error instanceof Error ? error.message : fallback;
+}
 
 // Auth API functions
 export async function login(email: string, password: string) {

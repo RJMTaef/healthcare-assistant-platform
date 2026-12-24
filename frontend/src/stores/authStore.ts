@@ -1,5 +1,7 @@
 import { create } from 'zustand';
-import { login as loginApi, register as registerApi, getProfile as getProfileApi, updateProfile as updateProfileApi } from '../utils/api';
+import { useAppointmentStore } from './appointmentStore';
+import { useNotificationStore } from './notificationStore';
+import { login as loginApi, register as registerApi, getProfile as getProfileApi, updateProfile as updateProfileApi, getApiError } from '../utils/api';
 
 export interface User {
   id: number;
@@ -39,22 +41,14 @@ interface AuthStore {
 export const useAuthStore = create<AuthStore>((set, get) => ({
   user: null,
   token: localStorage.getItem('token'),
-  isLoading: false,
+  isLoading: Boolean(localStorage.getItem('token')),
   error: null,
 
   initializeAuth: () => {
-    const token = localStorage.getItem('token');
-    if (token) {
-      // Check if user exists, if not, try to fetch profile
-      const currentUser = get().user;
-      if (!currentUser) {
-        // Try to fetch user profile from the backend
-        get().fetchProfile().catch(() => {
-          // If profile fetch fails, clear the invalid token
-          localStorage.removeItem('token');
-          set({ user: null, token: null });
-        });
-      }
+    if (get().token && !get().user) {
+      void get().fetchProfile();
+    } else {
+      set({ isLoading: false });
     }
   },
 
@@ -62,11 +56,12 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
     set({ isLoading: true, error: null });
     try {
       const response = await loginApi(email, password) as AuthResponse;
+      if (!response.token || !response.user) throw new Error('The server returned an invalid login response.');
       localStorage.setItem('token', response.token);
       set({ user: response.user, token: response.token, isLoading: false });
     } catch (error) {
       set({
-        error: error instanceof Error ? error.message : 'Login failed',
+        error: getApiError(error, 'Login failed'),
         isLoading: false,
       });
       throw error;
@@ -76,12 +71,12 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
   register: async (data) => {
     set({ isLoading: true, error: null });
     try {
-      const response = await registerApi(data) as AuthResponse;
-      localStorage.setItem('token', response.token);
-      set({ user: response.user, token: response.token, isLoading: false });
+      // Registration creates the account but the backend issues JWTs only on login.
+      await registerApi(data);
+      await get().login(data.email, data.password);
     } catch (error) {
       set({
-        error: error instanceof Error ? error.message : 'Registration failed',
+        error: getApiError(error, 'Registration failed'),
         isLoading: false,
       });
       throw error;
@@ -90,26 +85,31 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
 
   logout: () => {
     localStorage.removeItem('token');
-    set({ user: null, token: null });
+    useAppointmentStore.setState({ appointments: [], isLoading: false, error: null });
+    useNotificationStore.setState({ notifications: [], isLoading: false, error: null });
+    set({ user: null, token: null, isLoading: false, error: null });
   },
 
   fetchProfile: async () => {
     const token = localStorage.getItem('token');
-    if (!token) return;
+    if (!token) {
+      set({ isLoading: false });
+      return;
+    }
 
     set({ isLoading: true, error: null });
     try {
       const user = await getProfileApi() as User;
-      set({ user, isLoading: false });
+      if (get().token === token) set({ user, isLoading: false });
     } catch (error) {
-      set({
-        error: error instanceof Error ? error.message : 'Failed to fetch profile',
-        isLoading: false,
-      });
-      // If the token is invalid, clear it
-      if (error instanceof Error && error.message.includes('401')) {
-        localStorage.removeItem('token');
-        set({ user: null, token: null });
+      if (get().token !== token) return; // A newer session or logout already won.
+      const message = getApiError(error, 'Failed to fetch profile');
+      // A session that could not be restored must not open protected routes.
+      if (!get().user) {
+        get().logout();
+        set({ error: message });
+      } else {
+        set({ error: message, isLoading: false });
       }
     }
   },

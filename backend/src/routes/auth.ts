@@ -38,8 +38,12 @@ const registerHandler: RequestHandler = async (req, res) => {
     res.status(400).json({ message: 'Invalid email format.' });
     return;
   }
-  if (!['patient', 'doctor', 'admin'].includes(role)) {
+  if (!['patient', 'doctor'].includes(role)) {
     res.status(400).json({ message: 'Invalid role.' });
+    return;
+  }
+  if (process.env.DEMO_MODE === 'true' && !email.toLowerCase().endsWith('@example.invalid')) {
+    res.status(400).json({ message: 'For the demo, use a fictional email ending in @example.invalid.' });
     return;
   }
   if (password.length < 6) {
@@ -179,6 +183,9 @@ router.patch('/profile', authMiddleware, asyncHandler(async (req, res) => {
   const user = req.user;
   if (!user) {
     return res.status(401).json({ message: 'Unauthorized' });
+  }
+  if (process.env.DEMO_MODE === 'true' && ['demo.patient@example.invalid', 'demo.doctor@example.invalid'].includes(user.email)) {
+    return res.status(403).json({ message: 'Shared demo account settings are locked. Create a fictional account to test profile editing.' });
   }
   const { firstName, lastName, email, specialization } = req.body;
   if (!firstName || !lastName || !email) {

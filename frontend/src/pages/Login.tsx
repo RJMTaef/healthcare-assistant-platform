@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { User } from 'lucide-react';
+import { getApiError } from '../utils/api';
 import { useAuthStore } from '../stores/authStore';
 import { Button } from '../components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/Card';
@@ -19,11 +20,9 @@ export default function Login() {
     
     try {
       await login(email, password);
-      // Show success message
-      alert('Login successful! Redirecting to dashboard...');
-      setTimeout(() => navigate('/dashboard'), 1200);
+      navigate('/dashboard', { replace: true });
     } catch (error) {
-      setError(error instanceof Error ? error.message : 'Login failed');
+      setError(getApiError(error, 'Login failed'));
     }
   };
 
@@ -37,9 +36,17 @@ export default function Login() {
           </CardTitle>
         </CardHeader>
         <CardContent>
+          <div className="mb-4 rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm text-slate-700">
+            <p className="font-semibold">Portfolio demo · Fictional data only</p>
+            <p className="mt-1">Choose a sample account, then select Login. Do not enter personal or medical information.</p>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <Button type="button" variant="outline" size="sm" onClick={() => { setEmail('demo.patient@example.invalid'); setPassword('DemoPortfolio2026!'); setError(''); }}>Demo patient</Button>
+              <Button type="button" variant="outline" size="sm" onClick={() => { setEmail('demo.doctor@example.invalid'); setPassword('DemoPortfolio2026!'); setError(''); }}>Demo doctor</Button>
+            </div>
+          </div>
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             {error && (
-              <div className="p-3 bg-red-100 border border-red-300 rounded-lg">
+              <div role="alert" className="p-3 bg-red-100 border border-red-300 rounded-lg">
                 <p className="text-red-800 text-sm">{error}</p>
               </div>
             )}
