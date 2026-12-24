@@ -21,7 +21,8 @@ export const Input: React.FC<InputProps> = ({
   id,
   ...props
 }) => {
-  const inputId = id || `input-${Math.random().toString(36).substr(2, 9)}`;
+  const generatedId = React.useId();
+  const inputId = id || generatedId;
 
   const variants = {
     default: 'border-gray-300 focus:border-blue-500 focus:ring-blue-500',
@@ -29,7 +30,7 @@ export const Input: React.FC<InputProps> = ({
     outlined: 'border-2 border-gray-300 focus:border-blue-500 focus:ring-blue-500'
   };
 
-  const baseClasses = 'block w-full rounded-lg px-3 py-2.5 text-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed';
+  const baseClasses = 'block w-full border bg-white rounded-md px-3 py-2.5 text-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed';
   const errorClasses = 'border-red-300 focus:border-red-500 focus:ring-red-500';
 
   return (

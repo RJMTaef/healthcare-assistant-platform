@@ -18,11 +18,11 @@ export function NewAppointment() {
   }
 
   return (
-    <div className="p-8">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">New Appointment</h1>
-        <p className="mt-2 text-gray-600">
-          Schedule a new appointment with one of our healthcare providers
+    <div className="app-page">
+      <div className="page-heading flex-col">
+        <h1 >New Appointment</h1>
+        <p >
+          Schedule a fictional appointment with a registered doctor.
         </p>
       </div>
 

@@ -21,10 +21,13 @@ export const SymptomChecker: React.FC = () => {
   const [gender, setGender] = useState('');
   const [analysis, setAnalysis] = useState<SymptomAnalysis | null>(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setError('');
+    setAnalysis(null);
 
     try {
       const response = await api.post('/ai/analyze-symptoms', {
@@ -33,8 +36,8 @@ export const SymptomChecker: React.FC = () => {
         gender
       });
       setAnalysis(response.data as SymptomAnalysis);
-    } catch (error) {
-      console.error('Failed to analyze symptoms:', error);
+    } catch {
+      setError('Could not load the demo response. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -52,16 +55,20 @@ export const SymptomChecker: React.FC = () => {
 
   return (
     <Card className="max-w-2xl mx-auto p-6">
-      <h2 className="text-2xl font-bold mb-6 text-center">AI Symptom Checker</h2>
+      <h2 className="text-xl font-semibold mb-3">Try a fictional scenario</h2>
       
+      <p className="text-sm text-gray-600 mb-5">Use fictional information only. Responses from the local demo mode are illustrative, not medical advice.</p>
+      {error && <p role="alert" className="form-error mb-4">{error}</p>}
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label className="block text-sm font-medium mb-2">Age</label>
           <Input
             type="number"
+            min={0}
+            max={120}
             value={age}
             onChange={(e) => setAge(e.target.value)}
-            placeholder="Enter your age"
+            placeholder="Fictional age"
             required
           />
         </div>
@@ -82,7 +89,7 @@ export const SymptomChecker: React.FC = () => {
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-2">Describe your symptoms</label>
+          <label className="block text-sm font-medium mb-2">Describe fictional symptoms</label>
           <textarea
             value={symptoms}
             onChange={(e) => setSymptoms(e.target.value)}

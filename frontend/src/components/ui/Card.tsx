@@ -14,15 +14,15 @@ export const Card: React.FC<CardProps> = ({
 }) => {
   const variants = {
     default: 'bg-white border border-gray-200 shadow-sm',
-    elevated: 'bg-white border border-gray-200 shadow-lg hover:shadow-xl transition-shadow duration-300',
+    elevated: 'bg-white border border-gray-200 shadow-sm',
     outlined: 'bg-white border-2 border-gray-200',
-    gradient: 'bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200'
+    gradient: 'bg-blue-50 border border-gray-200'
   };
 
   return (
     <div
       className={cn(
-        'rounded-xl p-6 transition-all duration-200',
+        'rounded-lg p-5',
         variants[variant],
         className
       )}

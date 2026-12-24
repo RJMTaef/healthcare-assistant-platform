@@ -5,6 +5,7 @@ import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Spinner } from '../components/ui/Spinner';
 import { useToast } from '../components/ui/ToastProvider';
+import { getApiError } from '../utils/api';
 import { Input } from '../components/ui/Input';
 
 export default function Profile() {
@@ -30,7 +31,7 @@ export default function Profile() {
   const handleLogout = () => {
     logout();
     showToast('Logged out successfully.', 'success');
-    setTimeout(() => navigate('/login'), 1200);
+    navigate('/login', { replace: true });
   };
 
   const handleEdit = async (e: React.FormEvent) => {
@@ -46,8 +47,8 @@ export default function Profile() {
       await editProfile(form);
       showToast('Profile updated!', 'success');
       setEditOpen(false);
-    } catch (err: any) {
-      setFormError(err.message || 'Failed to update profile');
+    } catch (err: unknown) {
+      setFormError(getApiError(err, 'Failed to update profile'));
     } finally {
       setFormLoading(false);
     }
@@ -73,17 +74,17 @@ export default function Profile() {
   }
 
   return (
-    <div className="container mx-auto py-8">
-      <Card className="max-w-xl mx-auto p-8">
-        <h1 className="text-3xl font-bold mb-4">Profile</h1>
+    <div className="app-page"><div className="page-heading"><div><h1>My profile</h1><p>Your account information.</p></div></div>
+      <Card className="max-w-xl p-6">
         <div className="space-y-2">
           <div><span className="font-semibold">Name:</span> {user.firstName} {user.lastName}</div>
           <div><span className="font-semibold">Email:</span> {user.email}</div>
           <div><span className="font-semibold">Role:</span> {user.role}</div>
           <div><span className="font-semibold">Joined:</span> {new Date(user.createdAt).toLocaleDateString()}</div>
         </div>
+        {["demo.patient@example.invalid", "demo.doctor@example.invalid"].includes(user.email) && <p className="text-sm text-gray-600 mt-4">Shared demo accounts have read-only profiles. Register a fictional account to try editing.</p>}
         <div className="flex gap-4 mt-6">
-          <Button variant="outline" onClick={() => setEditOpen(true)}>
+          <Button variant="outline" disabled={user.email === "demo.patient@example.invalid" || user.email === "demo.doctor@example.invalid"} onClick={() => setEditOpen(true)}>
             Edit Profile
           </Button>
           <Button className="" variant="danger" onClick={handleLogout}>

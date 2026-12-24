@@ -1,6 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { useEffect } from 'react';
-import MainLayout from './components/layout/MainLayout';
+import { ToastProvider } from './components/ui/ToastProvider';
 import DashboardLayout from './layouts/DashboardLayout';
 import Landing from './pages/Landing';
 import Login from './pages/Login';
@@ -76,17 +76,13 @@ function App() {
           </ProtectedRoute>
         } />
 
-        {/* Other Routes */}
-        <Route element={<MainLayout />}>
-          <Route
-            path="/profile"
-            element={
-              <ProtectedRoute>
-                <Profile />
-              </ProtectedRoute>
-            }
-          />
-        </Route>
+        <Route path="/profile" element={
+          <ProtectedRoute>
+            <DashboardLayout>
+              <ToastProvider><Profile /></ToastProvider>
+            </DashboardLayout>
+          </ProtectedRoute>
+        } />
       </Routes>
     </Router>
   );
