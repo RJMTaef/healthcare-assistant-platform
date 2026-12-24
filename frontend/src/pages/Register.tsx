@@ -47,6 +47,9 @@ export default function Register() {
           </CardTitle>
         </CardHeader>
         <CardContent>
+          <p className="mb-4 rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm text-slate-700">
+            Portfolio demo only. Use a fictional name, a made-up email ending in @example.invalid, and a password you do not use elsewhere. Do not enter real personal or medical data.
+          </p>
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             {error && (
               <div className="p-3 bg-red-100 border border-red-300 rounded-lg">

@@ -1,4 +1,6 @@
 import { create } from 'zustand';
+import { useAppointmentStore } from './appointmentStore';
+import { useNotificationStore } from './notificationStore';
 import { login as loginApi, register as registerApi, getProfile as getProfileApi, updateProfile as updateProfileApi, getApiError } from '../utils/api';
 
 export interface User {
@@ -83,6 +85,8 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
 
   logout: () => {
     localStorage.removeItem('token');
+    useAppointmentStore.setState({ appointments: [], isLoading: false, error: null });
+    useNotificationStore.setState({ notifications: [], isLoading: false, error: null });
     set({ user: null, token: null, isLoading: false, error: null });
   },
 
