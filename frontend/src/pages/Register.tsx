@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { UserPlus } from 'lucide-react';
+import { getApiError } from '../utils/api';
 import { useAuthStore } from '../stores/authStore';
 import { Button } from '../components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/Card';
@@ -30,10 +31,9 @@ export default function Register() {
         role, 
         specialization: role === 'doctor' ? specialization : undefined 
       });
-      alert('Registration successful! Redirecting to dashboard...');
-      setTimeout(() => navigate('/dashboard'), 1200);
-    } catch (err: any) {
-      setError(err.message || 'Registration failed');
+      navigate('/dashboard', { replace: true });
+    } catch (err: unknown) {
+      setError(getApiError(err, 'Registration failed'));
     }
   };
 

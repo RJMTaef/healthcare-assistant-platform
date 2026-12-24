@@ -17,10 +17,13 @@ import { AI } from './pages/AI';
 
 function App() {
   const initializeAuth = useAuthStore(s => s.initializeAuth);
+  const logout = useAuthStore(s => s.logout);
 
   useEffect(() => {
+    window.addEventListener('healthcare:session-expired', logout);
     initializeAuth();
-  }, [initializeAuth]);
+    return () => window.removeEventListener('healthcare:session-expired', logout);
+  }, [initializeAuth, logout]);
 
   return (
     <Router>

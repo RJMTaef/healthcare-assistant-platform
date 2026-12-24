@@ -37,7 +37,7 @@ const MainLayout: React.FC = () => {
 
   const handleLogout = () => {
     logout();
-    navigate('/login');
+    navigate('/login', { replace: true });
   };
 
   const isActive = (href: string) => location.pathname === href;
@@ -110,7 +110,7 @@ const MainLayout: React.FC = () => {
                 {user?.role}
               </p>
             </div>
-            <Button variant="ghost" size="sm" onClick={handleLogout}>
+            <Button variant="ghost" size="sm" onClick={handleLogout} aria-label="Sign out" title="Sign out">
               <LogOut className="h-4 w-4" />
             </Button>
           </div>

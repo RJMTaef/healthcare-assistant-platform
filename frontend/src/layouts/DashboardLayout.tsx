@@ -31,7 +31,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
   const handleLogout = () => {
     logout();
-    navigate('/login');
+    navigate('/login', { replace: true });
   };
 
   const isDoctor = user?.role === 'doctor';
@@ -95,7 +95,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
             <Button variant="ghost" size="sm" className="flex-1">
               <Settings className="w-4 h-4" />
             </Button>
-            <Button variant="ghost" size="sm" onClick={handleLogout} className="flex-1">
+            <Button variant="ghost" size="sm" onClick={handleLogout} aria-label="Sign out" title="Sign out" className="flex-1">
               <LogOut className="w-4 h-4" />
             </Button>
           </div>
