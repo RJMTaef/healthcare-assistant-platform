@@ -15,7 +15,7 @@ const isPublicAuth = (url?: string) => url === '/auth/login' || url === '/auth/r
 
 api.interceptors.request.use(config => {
   const token = localStorage.getItem('token');
-  if (token && !isPublicAuth(config.url)) {
+  if (token && !isPublicAuth(config.url) && config.headers) {
     config.headers.Authorization = `Bearer ${token}`;
   }
   return config;
@@ -34,13 +34,14 @@ api.interceptors.response.use(
 );
 
 export function getApiError(error: unknown, fallback: string): string {
-  if (axios.isAxiosError(error)) {
-    const status = error.response?.status;
+  if (error && typeof error === 'object' && 'isAxiosError' in error && error.isAxiosError === true) {
+    const apiError = error as { response?: { status?: number; data?: { message?: unknown } } };
+    const status = apiError.response?.status;
     if (!status) return 'Unable to reach the server. Please try again shortly.';
     if (status >= 500) return 'The server is temporarily unable to complete your request. Please try again later.';
     if (status === 401) return fallback === 'Login failed' ? 'Incorrect email or password.' : 'Your session has expired. Please sign in again.';
     if (status === 409) return 'An account with that email already exists.';
-    const message = error.response?.data?.message;
+    const message = apiError.response?.data?.message;
     if (typeof message === 'string' && message.length <= 200) return message;
   }
   return error instanceof Error ? error.message : fallback;
