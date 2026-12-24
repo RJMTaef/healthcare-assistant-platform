@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { UserPlus } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
+import { Brand } from '../components/Brand';
 import { getApiError } from '../utils/api';
 import { useAuthStore } from '../stores/authStore';
 import { Button } from '../components/ui/Button';
-import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/Card';
 import { Input } from '../components/ui/Input';
 
 export default function Register() {
@@ -38,21 +38,17 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <UserPlus className="w-6 h-6 text-blue-600" /> 
-            Register for HealthCare Pro
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
+    <div className="auth-page">
+      <header className="auth-nav"><Brand/><Link to="/" className="back-link"><ArrowLeft size={16}/> Back to project</Link></header>
+      <main className="auth-single auth-form">
+        <h2>Create a test account</h2>
+        <p className="text-sm text-gray-600 mb-5">For exploring the demo with your own fictional records.</p>
           <p className="mb-4 rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm text-slate-700">
-            Portfolio demo only. Use a fictional name, a made-up email ending in @example.invalid, and a password you do not use elsewhere. Do not enter real personal or medical data.
+            Use a fictional name, an email ending in @example.invalid, and a password you don't use elsewhere.
           </p>
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             {error && (
-              <div className="p-3 bg-red-100 border border-red-300 rounded-lg">
+              <div role="alert" className="form-error">
                 <p className="text-red-800 text-sm">{error}</p>
               </div>
             )}
@@ -121,12 +117,11 @@ export default function Register() {
             <div className="text-sm text-gray-600 text-center mt-4">
               Already have an account?{' '}
               <Link to="/login" className="text-blue-600 hover:underline font-medium">
-                Login here
+                Sign in
               </Link>
             </div>
           </form>
-        </CardContent>
-      </Card>
+      </main>
     </div>
   );
 } 

@@ -6,6 +6,9 @@ export default {
   ],
   theme: {
     extend: {
+      colors: {
+        blue: {50:'#edf5f0',100:'#dcece2',200:'#bed9cb',300:'#9bc6b4',400:'#6ca793',500:'#397f70',600:'#23635b',700:'#184b45',800:'#193d37',900:'#172f2b',950:'#101f1d'},
+      },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
